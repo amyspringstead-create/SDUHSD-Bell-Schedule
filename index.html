@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SDUHSD Bell Schedules 2025-26</title>
+<!-- Import Lexend Font -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --primary: #2c3e50;
+    --accent: #3498db;
+    --success: #27ae60;
+    --warning: #f39c12;
+    --bg: #f0f2f5;
+    --card: #ffffff;
+    --text: #333333;
+    --border: #e1e4e8;
+    --font-family: 'Lexend', 'Google Sans', 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  body {
+    font-family: var(--font-family);
+    background-color: var(--bg);
+    color: var(--text);
+    padding: 20px;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .app-container {
+    background: var(--card);
+    width: 100%;
+    max-width: 600px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    padding: 24px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    height: fit-content;
+  }
+
+  /* Header & Logo */
+  .logo-container {
+    margin-bottom: 10px;
+    text-align: center;
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-container img {
+    max-height: 100%;
+    max-width: 200px;
+    object-fit: contain;
+  }
+
+  h2 {
+    text-align: center;
+    color: var(--primary);
+    margin: 0 0 20px 0;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+  }
+
+  /* Controls Section */
+  .controls {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+  }
+
+  label {
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 4px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  select, input[type="date"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: var(--font-family);
+    box-sizing: border-box;
+    background-color: white;
+    transition: border-color 0.2s;
+  }
+  
+  select:focus, input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+  }
+
+  .btn-primary {
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: var(--font-family);
+    cursor: pointer;
+    font-weight: 600;
+    width: 100%;
+    margin-top: 8px;
+    transition: all 0.2s;
+    box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
+  }
+  
+  .btn-primary:hover {
+    background-color: #2980b9;
+    transform: translateY(-1px);
+  }
+  
+  .btn-primary:active {
+    transform: scale(0.98);
+  }
+
+  /* Live Status Panel */
+  .live-status {
+    background: var(--primary);
+    color: white;
+    padding: 15px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    text-align: center;
+    display: none; /* Hidden by default */
+    animation: fadeIn 0.3s ease;
+  }
+  
+  .live-status.active {
+    display: block;
+  }
+
+  .status-label {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  
+  .status-main {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  
+  .status-timer {
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: #ffd700; /* Gold for timer */
+    font-feature-settings: "tnum";
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Schedule Display */
+  .schedule-display {
+    width: 100%;
+    animation: slideUp 0.3s ease;
+  }
+
+  .schedule-header {
+    text-align: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+  }
+
+  .schedule-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+  }
+
+  .schedule-type {
+    font-size: 0.95rem;
+    color: #666;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* Table Styling */
+  .table-wrapper {
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid #eee;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+  }
+
+  th, td {
+    padding: 16px 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+  }
+
+  th {
+    background-color: #f8f9fa;
+    color: var(--primary);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Active Row Highlighting */
+  tr.active-row {
+    background-color: rgba(39, 174, 96, 0.1);
+  }
+  
+  tr.active-row td {
+    color: var(--success);
+    font-weight: 700;
+    border-bottom: 1px solid rgba(39, 174, 96, 0.2);
+  }
+
+  /* Apply the green bar to the first cell directly to keep alignment perfect */
+  tr.active-row td:first-child {
+    border-left: 4px solid var(--success);
+  }
+
+  .note {
+    font-size: 0.75rem;
+    color: #95a5a6;
+    margin-top: 15px;
+    text-align: center;
+  }
+
+  .hidden { display: none !important; }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <div class="logo-container">
+    <!-- Updated source to the provided URL -->
+    <img src="https://schoolmanager.s3.amazonaws.com/uploads/pictures/8f740e777e894cb7b059a97cb47cdc0d.png" alt="SDUHSD Logo" onerror="this.style.display='none'; this.parentElement.innerHTML='<h1 style=\'color:var(--primary);margin:0;\'>SDUHSD</h1>'"> 
+  </div>
+  
+  <h2>Bell Schedules</h2>
+   
+  <div class="controls">
+    <div>
+      <label for="schoolSelect">School</label>
+      <select id="schoolSelect" onchange="resetView()">
+        <option value="" disabled selected>Select a Campus</option>
+        <option value="CCA">Canyon Crest Academy (CCA)</option>
+        <option value="CVMS">Carmel Valley Middle (CVMS)</option>
+        <option value="DNO">Diegueño Middle (DNO)</option>
+        <option value="EWMS">Earl Warren Middle (EWMS)</option>
+        <option value="LCC">La Costa Canyon (LCC)</option>
+        <option value="OCMS">Oak Crest Middle (OCMS)</option>
+        <option value="PTMS">Pacific Trails Middle (PTMS)</option>
+        <option value="SDA">San Dieguito Academy (SDA)</option>
+        <option value="SUNSET">Sunset High</option>
+        <option value="TPHS">Torrey Pines High (TPHS)</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="dateSelect">Date</label>
+      <input type="date" id="dateSelect" onchange="resetView()">
+    </div>
+
+    <!-- Toggle for specific ambiguities -->
+    <div id="manualToggle" class="hidden">
+      <label for="scheduleVariant">Variation Override</label>
+      <select id="scheduleVariant"></select>
+    </div>
+
+    <button class="btn-primary" onclick="updateSchedule()">View Schedule</button>
+  </div>
+
+  <!-- Live Status Panel -->
+  <div id="liveStatus" class="live-status">
+    <div class="status-label">Current Status</div>
+    <div class="status-main" id="statusMain">Period 2</div>
+    <div class="status-timer" id="statusTimer">Ends in 12:45</div>
+  </div>
+
+  <div id="resultArea" class="schedule-display hidden">
+    <div class="schedule-header">
+      <div class="schedule-title" id="displayDate"></div>
+      <div class="schedule-type" id="displayType"></div>
+    </div>
+    
+    <div class="table-wrapper">
+      <table id="scheduleTable">
+        <thead>
+          <tr>
+            <th>Period</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+        </tbody>
+      </table>
+    </div>
+    
+    <div class="note" id="footerNote"></div>
+  </div>
+</div>
+
+<script>
+// --- DATA DEFINITIONS ---
+
+const schools = {
+  CCA: {
+    name: "Canyon Crest Academy",
+    schedules: {
+      "Regular": [
+        { p: "Period 1", t: "8:30 - 10:00 am" },
+        { p: "Period 2", t: "10:08 - 11:42 am" },
+        { p: "Lunch", t: "11:42 - 12:14 pm" },
+        { p: "Period 3", t: "12:22 - 1:52 pm" },
+        { p: "Period 4", t: "2:00 - 3:30 pm" }
+      ],
+      "Late Start (Wed)": [
+        { p: "Staff Collab", t: "8:30 - 10:00 am" },
+        { p: "Period 1", t: "10:00 - 11:07 am" },
+        { p: "Period 2", t: "11:15 - 12:26 pm" },
+        { p: "Lunch", t: "12:26 - 1:00 pm" },
+        { p: "Period 3", t: "1:08 - 2:15 pm" },
+        { p: "Period 4", t: "2:23 - 3:30 pm" }
+      ],
+      "Extended Lunch": [
+        { p: "Period 1", t: "8:30 - 9:57 am" },
+        { p: "Period 2", t: "10:05 - 11:32 am" },
+        { p: "Lunch", t: "11:32 - 12:19 pm" },
+        { p: "Period 3", t: "12:27 - 1:54 pm" },
+        { p: "Period 4", t: "2:02 - 3:30 pm" }
+      ],
+      "Connectivity/Pep Rally": [
+        { p: "Period 1", t: "8:30 - 9:52 am" },
+        { p: "Period 2", t: "10:00 - 11:22 am" },
+        { p: "Activity", t: "11:22 - 11:58 am" },
+        { p: "Lunch", t: "11:58 - 12:30 pm" },
+        { p: "Period 3", t: "12:38 - 2:00 pm" },
+        { p: "Period 4", t: "2:08 - 3:30 pm" }
+      ]
+    },
+    logic: (date, day, mon, dateStr) => {
+      const extendedLunch = ["08/22","09/19","10/24","11/14","12/05","01/23","03/13","03/20","04/24","05/22"];
+      const connectivity = ["08/27","09/10","09/24","10/17","10/31","11/05","12/03","01/28","02/11","02/13","03/27","04/29"];
+      const lateStartWed = ["08/20","09/03","09/17","10/01","10/15","11/12","11/19","12/10","01/14","01/21","02/18","02/25","03/04","03/18","03/25","04/15","04/22","05/13","05/20"];
+      if (extendedLunch.some(d => dateStr.includes(d))) return "Extended Lunch";
+      if (connectivity.some(d => dateStr.includes(d))) return "Connectivity/Pep Rally";
+      if (lateStartWed.some(d => dateStr.includes(d))) return "Late Start (Wed)";
+      if (day === 3) return "Late Start (Wed)";
+      return "Regular";
+    }
+  },
+  CVMS: {
+    name: "Carmel Valley Middle",
+    schedules: {
+      "Late Start (Mon)": [
+        { p: "Collaboration", t: "8:15 - 9:10 am" },
+        { p: "Period 1", t: "9:15 - 10:00 am" },
+        { p: "Period 2", t: "10:05 - 10:50 am" },
+        { p: "Period 3", t: "10:55 - 11:40 am" },
+        { p: "Lunch", t: "11:40 - 12:15 pm" },
+        { p: "Period 4", t: "12:20 - 1:05 pm" },
+        { p: "Period 5", t: "1:10 - 1:55 pm" },
+        { p: "Period 6", t: "2:00 - 2:45 pm" }
+      ],
+      "Odd Block (Tu/Th)": [
+        { p: "Period 1", t: "8:15 - 10:00 am" },
+        { p: "Nutrition", t: "10:00 - 10:10 am" },
+        { p: "Period 3", t: "10:15 - 11:55 am" },
+        { p: "PAW", t: "11:55 - 12:25 pm" },
+        { p: "Lunch", t: "12:25 - 1:00 pm" },
+        { p: "Period 5", t: "1:05 - 2:45 pm" }
+      ],
+      "Even Block (We/Fr)": [
+        { p: "Period 2", t: "8:15 - 10:00 am" },
+        { p: "Nutrition", t: "10:00 - 10:10 am" },
+        { p: "Period 4", t: "10:15 - 11:55 am" },
+        { p: "PAW", t: "11:55 - 12:25 pm" },
+        { p: "Lunch", t: "12:25 - 1:00 pm" },
+        { p: "Period 6", t: "1:05 - 2:45 pm" }
+      ],
+      "Minimum Day": [
+        { p: "Period 1", t: "8:15 - 8:55 am" },
+        { p: "Period 2", t: "9:00 - 9:35 am" },
+        { p: "Period 3", t: "9:40 - 10:15 am" },
+        { p: "Nutrition", t: "10:15 - 10:25 am" },
+        { p: "Period 4", t: "10:30 - 11:05 am" },
+        { p: "Period 5", t: "11:10 - 11:45 am" },
+        { p: "Period 6", t: "11:50 - 12:25 pm" }
+      ],
+      "Single Period": [
+        { p: "Period 1", t: "8:15 - 9:10 am" },
+        { p: "Period 2", t: "9:15 - 10:05 am" },
+        { p: "Nutrition", t: "10:05 - 10:15 am" },
+        { p: "Period 3", t: "10:20 - 11:10 am" },
+        { p: "Period 4", t: "11:15 - 12:05 pm" },
+        { p: "Lunch", t: "12:05 - 12:55 pm" },
+        { p: "Period 5", t: "1:00 - 1:50 pm" },
+        { p: "Period 6", t: "1:55 - 2:45 pm" }
+      ]
+    },
+    logic: (date, day, mon, dateStr) => {
+      if (dateStr.includes("12/19")) return "Minimum Day";
+      if (["08/12", "08/13", "05/26", "05/27", "05/28"].some(d => dateStr.includes(d))) return "Single Period";
+      if (["01/07", "02/18"].some(d => dateStr.includes(d))) return "Late Start (Mon)"; 
+      if (day === 1) return "Late Start (Mon)";
+      if (day === 2 || day === 4) return "Odd Block (Tu/Th)";
+      if (day === 3 || day === 5) return "Even Block (We/Fr)";
+      return "Late Start (Mon)";
+    }
+  },
+  DNO: {
+    name: "Diegueño Middle",
+    schedules: {
+      "Single Period w/Adv": [
+        { p: "Period 1", t: "8:15 - 9:05 am" },
+        { p: "Period 2", t: "9:10 - 9:58 am" },
+        { p: "Nutrition", t: "9:58 - 10:08 am" },
+        { p: "Period 3", t: "10:13 - 11:01 am" },
+        { p: "Period 4", t: "11:06 - 11:54 am" },
+        { p: "Advisory", t: "11:54 - 12:24 pm" },
+        { p: "Lunch", t: "12:24 - 12:59 pm" },
+        { p: "Period 5", t: "1:04 - 1:52 pm" },
+        { p: "Period 6", t: "1:57 - 2:45 pm" }
+      ],
+      "Late Start (Mon)": [
+        { p: "Period 1", t: "9:45 - 10:25 am" },
+        { p: "Period 2", t: "10:30 - 11:08 am" },
+        { p: "Period 3", t: "11:13 - 11:51 am" },
+        { p: "Lunch", t: "11:51 - 12:26 pm" },
+        { p: "Advisory", t: "12:31 - 12:41 pm" },
+        { p: "Period 4", t: "12:41 - 1:19 pm" },
+        { p: "Period 5", t: "1:24 - 2:02 pm" },
+        { p: "Period 6", t: "2:07 - 2:45 pm" }
+      ],
+      "Odd Block (Tu/Th)": [
+        { p: "Period 1", t: "8:15 - 10:00 am" },
+        { p: "Nutrition", t: "10:00 - 10:10 am" },
+        { p: "Period 3", t: "10:15 - 11:55 am" },
+        { p: "CAT", t: "11:55 - 12:25 pm" },
+        { p: "Lunch", t: "12:25 - 1:00 pm" },
+        { p: "Period 5", t: "1:05 - 2:45 pm" }
+      ],
+      "Even Block (We/Fr)": [
+        { p: "Period 2", t: "8:15 - 10:00 am" },
+        { p: "Nutrition", t: "10:00 - 10:10 am" },
+        { p: "Period 4", t: "10:15 - 11:55 am" },
+        { p: "CAT", t: "11:55 - 12:25 pm" },
+        { p: "Lunch", t: "12:25 - 1:00 pm" },
+        { p: "Period 6", t: "1:05 - 2:45 pm" }
+      ]
+    },
+    logic: (date, day, mon, dateStr) => {
+      if (day === 1) return "Late Start (Mon)";
+      if (day === 2 || day === 4) return "Odd Block (Tu/Th)";
+      if (day === 3 || day === 5) return "Even Block (We/Fr)";
+      return "Late Start (Mon)";
+    },
+    hasVariants: true,
+    variantOptions: ["Late Start (Mon)", "Single Period w/Adv", "Odd Block (Tu/Th)", "Even Block (We/Fr)", "Minimum Day"]
+  },
+  EWMS: {
+    name: "Earl Warren Middle",
+    schedules: {
+      "Single Period (Mon)": [
+        { p: "Period 1", t: "8:10 - 8:58 am" },
+        { p: "Period 2", t: "9:03 - 9:51 am" },
+        { p: "Break", t: "9:51 - 10:01 am" },
+        { p: "Period 3", t: "10:06 - 10:54 am" },
+        { p: "Period 4", t: "10:59 - 11:47 am" },
+        { p: "Homeroom", t: "11:52 - 12:19 pm" },
+        { p: "Lunch", t: "12:19 - 12:54 pm" },
+        { p: "Period 5", t: "12:59 - 1:47 pm" },
+        { p: "Period 6", t: "1:52 - 2:40 pm" }
+      ],
+      "Late Start (Mon)": [
+        { p: "Period 1", t: "9:40 - 10:20 am" },
+        { p: "Period 2", t: "10:25 - 11:00 am" },
+        { p: "Period 3", t: "11:05 - 11:40 am" },
+        { p: "Homeroom", t: "11:45 - 12:05 pm" },
+        { p: "Lunch", t: "12:05 - 12:40 pm" },
+        { p: "Period 4", t: "12:45 - 1:20 pm" },
+        { p: "Period 5", t: "1:25 - 2:00 pm" },
+        { p: "Period 6", t: "2:05 - 2:40 pm" }
+      ],
+      "Odd Block (Tu/Th)": [
+        { p: "Period 1", t: "8:10 - 9:50 am" },
+        { p: "Break", t: "9:50 - 10:00 am" },
+        { p: "Period 3", t: "10:05 - 11:45 am" },
+        { p: "Homeroom", t: "11:50 - 12:20 pm" },
+        { p: "Lunch", t: "12:20 - 12:55 pm" },
+        { p: "Period 5", t: "1:00 - 2:40 pm" }
+      ],
+      "Even Block (We/Fr)": [
+        { p: "Period 2", t: "8:10 - 9:50 am" },
+        { p: "Break", t: "9:50 - 10:00 am" },
+        { p: "Period 4", t: "10:05 - 11:45 am" },
+        { p: "Homeroom", t: "11:50 - 12:20 pm" },
+        { p: "Lunch", t: "12:20 - 12:55 pm" },
+        { p: "Period 6", t: "1:00 - 2:40 pm" }
+      ]
+    },
+    logic: (date, day, mon, dateStr) => {
+      const lateStarts = ["08/25","09/15","09/29","10/27","11/17","12/01","12/15","01/26","02/23","03/09","03/23","04/06","04/20","05/04","05/18"];
+      if (day === 1) {
+        if (lateStarts.some(d => dateStr.includes(d))) return "Late Start (Mon)";
+        return "Single Period (Mon)";
+      }
+      if (day === 2 || day === 4) return "Odd Block (Tu/Th)";
+      if (day === 3 || day === 5) return "Even Block (We/Fr)";
+      return "Odd Block (Tu/Th)";
+    }
+  },
+  LCC: {
+    name: "La Costa Canyon",
+    schedules: {
+      "Regular (Odd)": [
+        { p: "Period 1", t: "8:30 - 9:25 am" },
+        { p: "Period 3", t: "9:32 - 11:12 am" },
+        { p: "Brunch", t: "11:12 - 11:28 am" },
+        { p: "Period 5", t: "11:28 - 1:08 pm" },
+        { p: "Lunch", t: "1:08 - 1:50 pm" },
+        { p: "Period 7", t: "1:50 - 3:30 pm" }
+      ],
+      "Regular (Even)": [
+        { p: "Period 1", t: "8:30 - 9:25 am" },
+        { p: "Period 2", t: "9:32 - 11:12 am" },
+        { p: "Brunch", t: "11:12 - 11:28 am" },
+        { p: "Period 4", t: "11:28 - 1:08 pm" },
+        { p: "Lunch", t: "1:08 - 1:50 pm" },
+        { p: "Period 6", t: "1:50 - 3:30 pm" }
+      ],
+      "Collab A (Odd)": [
+        { p: "Period 1", t: "8:30 - 9:25 am" },
+        { p: "Period 3", t: "9:32 - 10:52 am" },
+        { p: "Brunch", t: "10:52 - 11:08 am" },
+        { p: "Period 5", t: "11:08 - 12:28 pm" },
+        { p: "Lunch", t: "12:28 - 1:10 pm" },
+        { p: "Period 7", t: "1:10 - 2:30 pm" },
+        { p: "Staff Collab", t: "2:40 - 3:30 pm" }
+      ],
+      "Collab A (Even)": [
+        { p: "Period 1", t: "8:30 - 9:25 am" },
+        { p: "Period 2", t: "9:32 - 10:52 am" },
+        { p: "Brunch", t: "10:52 - 11:08 am" },
+        { p: "Period 4", t: "11:08 - 12:28 pm" },
+        { p: "Lunch", t: "12:28 - 1:10 pm" },
+        { p: "Period 6", t: "1:10 - 2:30 pm" },
+        { p: "Staff Collab", t: "2:40 - 3:30 pm" }
+      ],
+      "MavTime B (Odd)": [
+         { p: "Period 1", t: "8:30 - 9:25 am" },
+         { p: "Period 3", t: "9:32 - 10:52 am" },
+         { p: "Brunch", t: "10:52 - 11:08 am" },
+         { p: "Period 5", t: "11:08 - 12:28 pm" },
+         { p: "Mav Time", t: "12:28 - 1:02 pm" },
+         { p: "Lunch", t: "1:02 - 1:44 pm" },
+         { p: "Period 7", t: "1:44 - 3:04 pm" }
+      ],
+      "MavTime B (Even)": [
+         { p: "Period 1", t: "8:30 - 9:25 am" },
+         { p: "Period 2", t: "9:32 - 10:52 am" },
+         { p: "Brunch", t: "10:52 - 11:08 am" },
+         { p: "Period 4", t: "11:08 - 12:28 pm" },
+         { p: "Mav Time", t: "12:28 - 1:02 pm" },
+         { p: "Lunch", t: "1:02 - 1:44 pm" },
+         { p: "Period 6", t: "1:44 - 3:04 pm" }
+      ]
+    },
+    logic: (date, day, mon, dateStr) => {
+      const isOddDay = (day === 2 || day === 4); 
+      const aDays = ["08/28", "09/04", "09/18", "10/02", "11/06", "11/13", "12/04", "12/19", "01/15", "01/22", "02/05", "02/19", "03/05", "03/23", "04/09", "05/07", "05/21", "05/29"];
+      const bDays = ["08/29", "09/05", "09/19", "10/03", "11/07", "11/14", "12/05", "12/18", "01/16", "01/23", "02/06", "02/20", "03/06", "03/24", "04/10", "05/08", "05/22", "05/28"];
+      let type = "Regular";
+      if (aDays.some(d => dateStr.includes(d))) type = "Collab A";
+      else if (bDays.some(d => dateStr.includes(d))) type = "MavTime B";
+      return `${type} (${isOddDay ? "Odd" : "Even"})`;
+    },
+    hasVariants: true,
+    variantOptions: ["Regular (Odd)", "Regular (Even)", "Collab A (Odd)", "Collab A (Even)", "MavTime B (Odd)", "MavTime B (Even)"]
+  },
+  OCMS: {
+    name: "Oak Crest Middle",
+    schedules: {
+      "Odd Block (Mon/Wed)": [
+        { p: "Period 1", t: "8:15 - 10:10 am" },
+        { p: "Break", t: "10:10 - 10:20 am" },
+        { p: "Period 3", t: "10:25 - 12:15 pm" },
+        { p: "Lunch", t: "12:15 - 12:50 pm" },
+        { p: "Period 5", t: "12:55 - 2:45 pm" }
+      ],
+      "Even Block (Tue/Thu)": [
+        { p: "Period 2", t: "8:15 - 10:10 am" },
+        { p: "Break", t: "10:10 - 10:20 am" },
+        { p: "Period 4", t: "10:25 - 12:15 pm" },
+        { p: "Lunch", t: "12:15 - 12:50 pm" },
+        { p: "Period 6", t: "12:55 - 2:45 pm" }
+      ],
+      "Homeroom (Fri)": [
+        { p: "Period 1", t: "8:15 - 9:05 am" },
+        { p: "Period 2", t: "9:10 - 10:00 am" },
+        { p: "Break", t: "10:00 - 10:05 am" },
+        { p: "Period 3", t: "10:10 - 11:00 am" },
+        { p: "Period 4", t: "11:05 - 11:55 am" },
+        { p: "Homeroom", t: "12:00 - 12:20 pm" },
+        { p: "Lunch", t: "12:20 - 12:55 pm" },
+        { p: "Period 5", t: "1:00 - 1:50 pm" },
+        { p: "Period 6", t: "1:55 - 2:45 pm" }
+      ],
+      "Single Period": [
+         { p: "Period 1", t: "8:15 - 8:55 am" },
+         { p: "Period 2", t: "9:00 - 9:35 am" },
+         { p: "Period 3", t: "9:40 - 10:15 am" },
+         { p: "Break", t: "10:15 - 10:30 am" },
+         { p: "Period 4", t: "10:35 - 11:15 am" },
+         { p: "Period 5", t: "11:20 - 11:55 am" },
+         { p: "Period 6", t: "12:00 - 12:35 pm" }
+      ]
+    },
+    logic: (date, day, mon, dateStr) => {
+      if (["12/19", "05/29"].some(d => dateStr.includes(d))) return "Single Period"; 
+      if (day === 5) return "Homeroom (Fri)"; 
+      if (day === 1 || day === 3) return "Odd Block (Mon/Wed)";
+      if (day === 2 || day === 4) return "Even Block (Tue/Thu)";
+      return "Odd Block (Mon/Wed)";
+    }
+  },
+  PTMS: {
+    name: "Pacific Trails Middle",
+    schedules: {
+      "Late Start (Mon)": [
+        { p: "Staff Collab", t: "8:00 - 9:05 am" },
+        { p: "Period 1", t: "9:10 - 9:50 am" },
+        { p: "Period 2", t: "9:55 - 10:40 am" },
+        { p: "Period 3", t: "10:45 - 11:30 am" },
+        { p: "Period 4/Lunch A", t: "11:35 - 12:15 pm" },
+        { p: "Lunch B/Period 4", t: "12:20 - 1:05 pm" },
+        { p: "Period 5", t: "1:10 - 1:55 pm" },
+        { p: "Period 6", t: "2:00 - 2:40 pm" }
+      ],
+      "Odd Block (Tu/Th)": [
+        { p: "Period 1", t: "8:05 - 9:40 am" },
+        { p: "Break", t: "9:40 - 9:55 am" },
+        { p: "Period 3", t: "10:00 - 11:40 am" },
+        { p: "Lunch 7/HR 8", t: "11:45 - 12:20 pm" },
+        { p: "Lunch 8/HR 7", t: "12:25 - 1:00 pm" },
+        { p: "Period 5", t: "1:05 - 2:40 pm" }
+      ],
+      "Even Block (We/Fr)": [
+        { p: "Period 2", t: "8:05 - 9:40 am" },
+        { p: "Break", t: "9:40 - 9:55 am" },
+        { p: "Period 4", t: "10:00 - 11:40 am" },
+        { p: "Lunch 7/HR 8", t: "11:45 - 12:20 pm" },
+        { p: "Lunch 8/HR 7", t: "12:25 - 1:00 pm" },
+        { p: "Period 6", t: "1:05 - 2:40 pm" }
+      ],
+      "Minimum Day": [
+        { p: "Period 1", t: "8:05 - 8:50 am" },
+        { p: "Period 2", t: "8:55 - 9:30 am" },
+        { p: "Period 3", t: "9:35 - 10:10 am" },
+        { p: "Break", t: "10:10 - 10:25 am" },
+        { p: "Period 4", t: "10:30 - 11:05 am" },
+        { p: "Period 5", t: "11:10 - 11:45 am" },
+        { p: "Period 6", t: "11:50 - 12:25 pm" }
+      ]
+    },
+    logic: (date, day, mon, dateStr) => {
+      if (["12/19", "05/29"].some(d => dateStr.includes(d))) return "Minimum Day";
+      if (day === 1) return "Late Start (Mon)";
+      if (day === 2 || day === 4) return "Odd Block (Tu/Th)";
+      if (day === 3 || day === 5) return "Even Block (We/Fr)";
+      return "Late Start (Mon)";
+    }
+  },
+  SDA: {
+    name: "San Dieguito Academy",
+    schedules: {
+      "Regular (M,T,Th,F)": [
+        { p: "Period 1", t: "8:30 - 9:53 am" },
+        { p: "Break", t: "9:53 - 9:58 am" },
+        { p: "Homeroom", t: "10:05 - 10:25 am" },
+        { p: "Period 2", t: "10:32 - 11:55 am" },
+        { p: "Lunch", t: "11:55 - 12:30 pm" },
+        { p: "Period 3", t: "12:37 - 2:00 pm" },
+        { p: "Period 4", t: "2:07 - 3:30 pm" }
+      ],
+      "Early Release (Wed)": [
+        { p: "Period 1", t: "8:30 - 9:45 am" },
+        { p: "Break", t: "9:45 - 9:50 am" },
+        { p: "Period 2", t: "9:57 - 11:10 am" },
+        { p: "Lunch", t: "11:10 - 11:45 am" },
+        { p: "Period 3", t: "11:52 - 1:05 pm" },
+        { p: "Period 4", t: "1:12 - 2:25 pm" }
+      ]
+    },
+    logic: (date, day) => day === 3 ? "Early Release (Wed)" : "Regular (M,T,Th,F)"
+  },
+  SUNSET: {
+    name: "Sunset High",
+    schedules: {
+      "Daily": [
+         { p: "Breakfast", t: "8:15 - 8:30 am" },
+         { p: "Period 1", t: "8:30 - 9:25 am" },
+         { p: "Period 2", t: "9:28 - 10:23 am" },
+         { p: "Period 3", t: "10:26 - 11:21 am" },
+         { p: "Lunch", t: "11:21 - 11:58 am" },
+         { p: "Period 4", t: "12:01 - 12:56 pm" },
+         { p: "Period 5", t: "12:59 - 1:54 pm" },
+         { p: "Prep", t: "1:54 - 2:54 pm" }
+      ],
+      "Late Start (Wed)": [
+         { p: "Staff Mtg", t: "8:30 - 9:30 am" },
+         { p: "Period 1", t: "9:30 - 10:15 am" },
+         { p: "Period 2", t: "10:18 - 11:03 am" },
+         { p: "Period 3", t: "11:06 - 11:51 am" },
+         { p: "Lunch", t: "11:51 - 12:16 pm" },
+         { p: "Period 4", t: "12:19 - 1:04 pm" },
+         { p: "Period 5", t: "1:07 - 1:52 pm" },
+         { p: "Prep", t: "1:52 - 2:52 pm" }
+      ]
+    },
+    logic: (date, day) => day === 3 ? "Late Start (Wed)" : "Daily"
+  },
+  TPHS: {
+    name: "Torrey Pines High",
+    schedules: {
+      "Cardinal (Odd)": [
+        { p: "Period 1", t: "8:30 - 9:25 am" },
+        { p: "Break", t: "9:25 - 9:35 am" },
+        { p: "Period 3", t: "9:35 - 11:15 am" },
+        { p: "Break", t: "11:15 - 11:25 am" },
+        { p: "Period 5", t: "11:25 - 1:05 pm" },
+        { p: "Lunch", t: "1:05 - 1:45 pm" },
+        { p: "Period 7", t: "1:45 - 3:25 pm" }
+      ],
+      "Gold (Even)": [
+        { p: "Period 1", t: "8:30 - 9:25 am" },
+        { p: "Break", t: "9:25 - 9:35 am" },
+        { p: "Period 2", t: "9:35 - 11:15 am" },
+        { p: "Break", t: "11:15 - 11:25 am" },
+        { p: "Period 4", t: "11:25 - 1:05 pm" },
+        { p: "Lunch", t: "1:05 - 1:45 pm" },
+        { p: "Period 6", t: "1:45 - 3:25 pm" }
+      ],
+      "Student Connection (Odd)": [
+        { p: "Period 1", t: "8:30 - 9:25 am" },
+        { p: "Period 3", t: "9:35 - 10:55 am" },
+        { p: "Student Connection", t: "11:05 - 11:35 am" },
+        { p: "Period 5", t: "11:35 - 12:55 pm" },
+        { p: "Lunch", t: "12:55 - 1:35 pm" },
+        { p: "Period 7", t: "1:35 - 2:55 pm" }
+      ],
+      "Student Connection (Even)": [
+        { p: "Period 1", t: "8:30 - 9:25 am" },
+        { p: "Period 2", t: "9:35 - 10:55 am" },
+        { p: "Student Connection", t: "11:05 - 11:35 am" },
+        { p: "Period 4", t: "11:35 - 12:55 pm" },
+        { p: "Lunch", t: "12:55 - 1:35 pm" },
+        { p: "Period 6", t: "1:35 - 2:55 pm" }
+      ]
+    },
+    logic: (date, day, mon, dateStr) => {
+      // TPHS Default Logic
+      if (day === 3) {
+           // Basic heuristic for wednesdays until user overrides
+           if (dateStr === "01/21") return "Gold (Even)";
+           if (["01/14", "01/28"].some(d => dateStr.includes(d))) return "Student Connection (Even)";
+           return "Student Connection (Odd)"; 
+      }
+      return "Cardinal (Odd)"; 
+    },
+    hasVariants: true,
+    variantOptions: ["Cardinal (Odd)", "Gold (Even)", "Student Connection (Odd)", "Student Connection (Even)"]
+  }
+};
+
+// --- APP CONTROLLER ---
+
+// Set date to today
+const today = new Date();
+const localDate = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+document.getElementById('dateSelect').value = localDate;
+
+let timerInterval;
+
+function resetView() {
+  document.getElementById('resultArea').classList.add('hidden');
+  document.getElementById('manualToggle').classList.add('hidden');
+  document.getElementById('liveStatus').classList.remove('active');
+  if (timerInterval) clearInterval(timerInterval);
+}
+
+// Convert "8:30 am" or "10:15 pm" to minutes from midnight
+function parseTime(timeStr) {
+  const [time, modifier] = timeStr.toLowerCase().split(' ');
+  let [hours, minutes] = time.split(':');
+  
+  if (hours === '12') {
+    hours = '00';
+  }
+  if (modifier === 'pm') {
+    hours = parseInt(hours, 10) + 12;
+  }
+  
+  return parseInt(hours, 10) * 60 + parseInt(minutes, 10);
+}
+
+function updateLiveStatus(schedule) {
+  const livePanel = document.getElementById('liveStatus');
+  const statusMain = document.getElementById('statusMain');
+  const statusTimer = document.getElementById('statusTimer');
+  const tbody = document.getElementById('tableBody');
+  const rows = tbody.getElementsByTagName('tr');
+
+  // Clear existing active rows
+  Array.from(rows).forEach(row => row.classList.remove('active-row'));
+
+  // Get current time
+  const now = new Date();
+  const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  const currentSeconds = now.getSeconds();
+  
+  // Check if date selected is actually today
+  const selectedDate = document.getElementById('dateSelect').value;
+  const isToday = selectedDate === localDate;
+
+  if (!isToday || schedule.length === 0) {
+    livePanel.classList.remove('active');
+    return;
+  }
+
+  livePanel.classList.add('active');
+
+  let activePeriodFound = false;
+  let nextEventTime = null;
+  let nextEventLabel = "";
+
+  for (let i = 0; i < schedule.length; i++) {
+    const period = schedule[i];
+    const [startStr, endStr] = period.t.split(' - ');
+    const startMin = parseTime(startStr);
+    const endMin = parseTime(endStr);
+
+    if (currentMinutes >= startMin && currentMinutes < endMin) {
+      // We are IN this period
+      activePeriodFound = true;
+      statusMain.innerText = `${period.p}`;
+      statusMain.style.color = "white";
+      rows[i].classList.add('active-row');
+      
+      nextEventTime = endMin;
+      nextEventLabel = "Ends in";
+      break;
+    } else if (currentMinutes < startMin) {
+      // This is the NEXT period
+      statusMain.innerText = `Up Next: ${period.p}`;
+      statusMain.style.color = "#ecf0f1";
+      nextEventTime = startMin;
+      nextEventLabel = "Starts in";
+      break;
+    }
+  }
+
+  if (!activePeriodFound && !nextEventTime) {
+    statusMain.innerText = "School Day Completed";
+    statusTimer.innerText = "See you tomorrow!";
+    return;
+  }
+
+  // Timer Function
+  const updateTimer = () => {
+    const nowNow = new Date();
+    const nowMin = nowNow.getHours() * 60 + nowNow.getMinutes();
+    const nowSec = nowNow.getSeconds();
+    
+    // Calculate total seconds difference
+    const targetSeconds = nextEventTime * 60;
+    const currentTotalSeconds = nowMin * 60 + nowSec;
+    const diffSeconds = targetSeconds - currentTotalSeconds;
+
+    if (diffSeconds <= 0) {
+      updateSchedule(); // Refresh to jump to next state
+      return;
+    }
+
+    const m = Math.floor(diffSeconds / 60);
+    const s = diffSeconds % 60;
+    statusTimer.innerText = `${nextEventLabel} ${m}:${s < 10 ? '0' : ''}${s}`;
+  };
+
+  updateTimer(); // Run immediately
+  if (timerInterval) clearInterval(timerInterval);
+  timerInterval = setInterval(updateTimer, 1000);
+}
+
+function updateSchedule() {
+  const schoolKey = document.getElementById('schoolSelect').value;
+  const dateVal = document.getElementById('dateSelect').value;
+  const variantSelect = document.getElementById('scheduleVariant');
+  const manualToggle = document.getElementById('manualToggle');
+  
+  if (!schoolKey) {
+    alert("Please select a school first.");
+    return;
+  }
+  if (!dateVal) return;
+
+  const date = new Date(dateVal + 'T12:00:00'); 
+  const day = date.getDay(); 
+  const mm = String(date.getMonth() + 1).padStart(2, '0');
+  const dd = String(date.getDate()).padStart(2, '0');
+  const dateStr = `${mm}/${dd}`;
+
+  const schoolData = schools[schoolKey];
+  let scheduleType = "";
+
+  // Handle weekend logic specifically if not manually overridden
+  const isWeekend = (day === 0 || day === 6);
+  
+  if (manualToggle.dataset.activeFor === schoolKey && variantSelect.value !== "Auto" && variantSelect.value !== "") {
+    scheduleType = variantSelect.value;
+  } else {
+    // If auto, and it's weekend, explicitly say no school
+    if (isWeekend) {
+        scheduleType = "Weekend"; 
+    } else {
+        scheduleType = schoolData.logic(date, day, date.getMonth(), dateStr);
+    }
+  }
+
+  // Populate Manual Toggle if applicable
+  if (schoolData.hasVariants) {
+    manualToggle.classList.remove('hidden');
+    manualToggle.dataset.activeFor = schoolKey;
+    
+    if (manualToggle.dataset.loadedSchool !== schoolKey) {
+       variantSelect.innerHTML = '<option value="Auto">Auto-Detect</option>';
+       schoolData.variantOptions.forEach(opt => {
+         const el = document.createElement('option');
+         el.value = opt;
+         el.innerText = opt;
+         variantSelect.appendChild(el);
+       });
+       manualToggle.dataset.loadedSchool = schoolKey;
+       variantSelect.value = "Auto"; 
+    }
+  } else {
+    manualToggle.classList.add('hidden');
+    manualToggle.dataset.activeFor = "";
+  }
+
+  // Fetch Schedule Array
+  let schedule = [];
+  if (scheduleType === "Weekend") {
+      schedule = []; // Empty for weekend
+  } else {
+      schedule = schoolData.schedules[scheduleType] || [];
+  }
+  
+  // Render
+  document.getElementById('resultArea').classList.remove('hidden');
+  document.getElementById('displayDate').innerText = date.toDateString();
+  document.getElementById('displayType').innerText = scheduleType === "Weekend" 
+      ? `${schoolData.name}: Weekend` 
+      : `${schoolData.name}: ${scheduleType}`;
+      
+  document.getElementById('footerNote').innerText = "*Check school website for official last-minute changes.";
+
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = "";
+
+  if (schedule.length === 0) {
+      if (isWeekend && scheduleType === "Weekend") {
+         tbody.innerHTML = "<tr><td colspan='2' style='text-align:center; color:#999; padding:30px;'>No School (Weekend)</td></tr>";
+      } else {
+         tbody.innerHTML = "<tr><td colspan='2' style='text-align:center; color:#999; padding:30px;'>No schedule data available for this date.</td></tr>";
+      }
+      document.getElementById('liveStatus').classList.remove('active');
+  } else {
+    schedule.forEach(row => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${row.p}</td><td>${row.t}</td>`;
+      tbody.appendChild(tr);
+    });
+    // Trigger Live Status Check
+    updateLiveStatus(schedule);
+  }
+}
+</script>
+</body>
+</html>
